@@ -9,6 +9,9 @@ RUN bun install --frozen-lockfile
 # ─── Builder ─────────────────────────────────────────────────────────────────
 FROM base AS builder
 WORKDIR /app
+# Run `next build` under Node (as production does), not Bun: under the Bun runtime
+# @sentry/nextjs resolves its Bun entry point, which needs the extra @sentry/bun package.
+RUN apk add --no-cache nodejs
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
