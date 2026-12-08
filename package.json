@@ -17,6 +17,7 @@
     "db:push": "drizzle-kit push"
   },
   "dependencies": {
+    "@sentry/nextjs": "^11.24.0",
     "@tailwindcss/postcss": "^4.0.0",
     "@vercel/og": "^0.6.4",
     "bcryptjs": "^3.0.3",

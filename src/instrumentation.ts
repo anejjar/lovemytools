@@ -1,4 +1,15 @@
+import * as Sentry from "@sentry/nextjs";
+import { glitchtipOptions } from "@/lib/glitchtip";
+
+// Reports errors thrown in Server Components, route handlers, Server Actions and middleware.
+export const onRequestError = Sentry.captureRequestError;
+
 export async function register() {
+  // GlitchTip error tracking (see src/lib/glitchtip.ts).
+  if (process.env.NEXT_RUNTIME === "nodejs" || process.env.NEXT_RUNTIME === "edge") {
+    Sentry.init(glitchtipOptions);
+  }
+
   if (process.env.NEXT_RUNTIME === "nodejs") {
     const start = Date.now();
     console.log("[PERF] Server starting up...");
